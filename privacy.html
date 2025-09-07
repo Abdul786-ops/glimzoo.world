@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Commitment - Glimzoo.world Interactive Entertainment</title>
+    <meta name="description" content="Learn how Glimzoo.world protects your privacy and handles your information with our comprehensive privacy policy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <style>
+        :root {
+            --primary: #2ECC71;
+            --secondary: #F39C12;
+            --accent: #E74C3C;
+            --dark: #2C3E50;
+            --light: #FFFFFF;
+            --gray: #F4F6F3;
+            --text-dark: #34495E;
+            --text-light: #7F8C8D;
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, #FAD7A0 100%);
+            --shadow-sm: 0 4px 12px rgba(46, 204, 113, 0.1);
+            --shadow-md: 0 8px 24px rgba(46, 204, 113, 0.15);
+            --shadow-lg: 0 12px 36px rgba(46, 204, 113, 0.2);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-xl: 32px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Subtle background pattern */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(46, 204, 113, 0.03) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(243, 156, 18, 0.03) 0%, transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(231, 76, 60, 0.03) 0%, transparent 25%);
+            background-size: 100% 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background-color: rgba(44, 62, 80, 0.95);
+        }
+
+        header.scrolled {
+            background-color: rgba(44, 62, 80, 0.95);
+            padding: 12px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 42px;
+            height: 42px;
+            margin-right: 10px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-img i {
+            color: white;
+            font-size: 22px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page content */
+        .page-content {
+            padding: 120px 0 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        /* Content cards */
+        .content-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius-lg);
+            padding: 2.5rem 2rem;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            height: auto;
+            position: relative;
+        }
+
+        .content-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .content-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Policy sections */
+        .policy-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .policy-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .policy-section p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .policy-list {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .policy-list li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .policy-update {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .policy-update h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .legal-notice {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .responsible-entertainment {
+            margin-top: 2rem;
+        }
+
+        .responsible-entertainment h5 {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .responsible-logos {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .responsible-logos img {
+            max-height: 30px;
+            border-radius: 5px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mt-3 {
+            margin-top: 1rem;
+        }
+
+        .small {
+            font-size: 0.875rem;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 968px) {
+            .nav-menu {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .content-card {
+                padding: 1.5rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-content {
+                 padding: 140px 0 80px;
+            }
+            
+            .policy-list {
+                padding-left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                GLIMZOO.WORLD
+            </a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="play.html" class="nav-link">Explore</a></li>
+                <li><a href="disclaimer.html" class="nav-link">Disclaimer</a></li>
+                <li><a href="terms.html" class="nav-link">Terms</a></li>
+                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Privacy Policy Content -->
+    <div class="page-content">
+        <div class="container">
+            <h2 class="section-title">Our Privacy Commitment</h2>
+            
+            <div class="content-card">
+                <h3>Introduction to Our Privacy Practices</h3>
+                <p>At Glimzoo.world, we believe that your privacy is fundamental to an enjoyable online experience. This Privacy Policy outlines how we collect, use, and protect your information when you interact with our creative entertainment platform.</p>
+                <p>Our commitment is to maintain transparency about our data practices while providing a secure environment for your imaginative explorations. By using Glimzoo.world, you acknowledge the practices described in this policy.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="policy-section">
+                    <h3>Information We Collect</h3>
+                    <p>To enhance your experience, we may collect certain information:</p>
+                    <ul class="policy-list">
+                        <li><strong>Account Information:</strong> When you create an account, we collect your username, email address, and password to secure your profile.</li>
+                        <li><strong>Usage Data:</strong> We gather information about how you interact with our platform, including features used, time spent, and preferences.</li>
+                        <li><strong>Technical Information:</strong> We automatically collect data such as IP address, browser type, device information, and operating system for security and optimization purposes.</li>
+                        <li><strong>Creative Content:</strong> Any content you create, share, or save within our platform is stored to personalize your experience.</li>
+                        <li><strong>Communication Records:</strong> We keep records of any correspondence between you and our support team.</li>
+                    </ul>
+                </div>
+
+                <div class="policy-section">
+                    <h3>How We Use Your Information</h3>
+                    <p>We utilize your information to:</p>
+                    <ul class="policy-list">
+                        <li>Provide, maintain, and improve our services</li>
+                        <li>Personalize your experience and content recommendations</li>
+                        <li>Develop new features and creative tools</li>
+                        <li>Monitor and analyze trends and platform usage</li>
+                        <li>Protect against unauthorized access and maintain security</li>
+                        <li>Communicate with you about updates, features, and promotions</li>
+                    </ul>
+                </div>
+
+                <div class="policy-section">
+                    <h3>Information Sharing Practices</h3>
+                    <p>We value your privacy and do not sell your personal information to third parties. We may share information in these specific circumstances:</p>
+                    <ul class="policy-list">
+                        <li><strong>Service Providers:</strong> We may engage trusted companies to perform functions on our behalf, such as hosting, analytics, and customer support.</li>
+                        <li><strong>Legal Requirements:</strong> We may disclose information if required by law, regulation, or legal process.</li>
+                        <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets, user information may be transferred as a business asset.</li>
+                        <li><strong>Protection of Rights:</strong> We may share information when we believe it's necessary to protect our rights, users, or the public.</li>
+                    </ul>
+                    <p>Any third parties with whom we share information are contractually obligated to maintain confidentiality and security.</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3>Data Security Measures</h3>
+                    <p>We implement comprehensive security measures to protect your information:</p>
+                    <ul class="policy-list">
+                        <li>Encryption of sensitive data during transmission and storage</li>
+                        <li>Regular security assessments and vulnerability testing</li>
+                        <li>Access controls limiting employee access to your information</li>
+                        <li>Secure server infrastructure with industry-standard protections</li>
+                    </ul>
+                    <p>While we strive to protect your information, no security system is impenetrable. We cannot guarantee the absolute security of our databases.</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3>Your Privacy Choices</h3>
+                    <p>We provide you with control over your information:</p>
+                    <ul class="policy-list">
+                        <li><strong>Account Settings:</strong> You can review and update your account information through your profile settings.</li>
+                        <li><strong>Communication Preferences:</strong> You can opt out of promotional emails by following unsubscribe instructions.</li>
+                        <li><strong>Access and Correction:</strong> You can request access to the personal information we hold about you.</li>
+                        <li><strong>Data Deletion:</strong> You can request deletion of your account and associated data, subject to legal obligations.</li>
+                    </ul>
+                </div>
+
+                <div class="policy-section">
+                    <h3>Children's Privacy</h3>
+                    <p>Glimzoo.world is intended for users 18 years of age and older. We do not knowingly collect personal information from children under 13. If we learn that we have collected personal information from a child under 13, we will promptly delete that information.</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3>Cookies and Tracking Technologies</h3>
+                    <p>We use cookies and similar technologies to enhance your experience:</p>
+                    <ul class="policy-list">
+                        <li><strong>Essential Cookies:</strong> Required for basic platform functionality</li>
+                        <li><strong>Performance Cookies:</strong> Help us understand how visitors interact with our platform</li>
+                        <li><strong>Functionality Cookies:</strong> Enable enhanced features and personalization</li>
+                    </ul>
+                    <p>You can control cookies through your browser settings, though this may impact your experience.</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3>International Data Transfers</h3>
+                    <p>As a global platform, your information may be processed in countries other than your own. We ensure appropriate safeguards are in place to protect your information regardless of where it's processed.</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3>Policy Updates</h3>
+                    <p>We may update this Privacy Policy periodically to reflect changes in our practices or legal requirements. We will notify you of significant changes by posting the new policy on our platform and updating the effective date.</p>
+                    <div class="policy-update">
+                        <h4>Last Updated: January 2025</h4>
+                        <p>This version of our Privacy Policy includes expanded information about data retention practices and additional details about international data transfers.</p>
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h3>Contact Us</h3>
+                    <p>If you have questions about this Privacy Policy or our data practices, please contact our Privacy Team:</p>
+                    <ul class="policy-list">
+                        <li>Email: privacy@glimzoo.world</li>
+                        <li>Mail: Privacy Inquiry, Glimzoo.world Interactive, 123 Creative Lane, Innovation City, IC 12345</li>
+                    </ul>
+                    <p>We typically respond to privacy inquiries within 5-7 business days.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+       <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Glimzoo.world</h3>
+                    <p>Creating connections through imaginative social entertainment experiences that inspire creativity and joy.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="play.html">Explore</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="#">Responsible Play</a></li>
+                        <li><a href="#">Age Restrictions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">System Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="legal-notice">
+                <p>Entertainment Notice: Glimzoo.world is intended for users 18 years and older. All content is provided for entertainment purposes only with no financial elements involved. No real currency can be spent or won.</p>
+            </div>
+
+            <div class="responsible-entertainment">
+                <h5>Responsible Entertainment</h5>
+                <div class="responsible-logos">
+                    <a href="https://www.gamblingtherapy.org/" target="_blank">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>Entertainment Therapy</text></svg>" alt="Support for responsible entertainment">
+                    </a>
+                    <a href="https://www.gambleaware.org/" target="_blank">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>PlayAware</text></svg>" alt="Entertainment awareness">
+                    </a>
+                    <a href="https://www.gamstop.co.uk/" target="_blank">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>PlayStop</text></svg>" alt="Entertainment control">
+                    </a>
+                </div>
+            </div><br>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Glimzoo.world Interactive. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+    </script>
+</body>
+</html>
